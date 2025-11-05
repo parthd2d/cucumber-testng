@@ -17,6 +17,8 @@ import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 
+import org.openqa.selenium.remote.DesiredCapabilities;
+
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -27,9 +29,19 @@ public class StackDemoSteps {
 
     @Before
     public void setUp() throws MalformedURLException {
-        MutableCapabilities capabilities = new MutableCapabilities();
-        HashMap<String, String> bstackOptions = new HashMap<>();
-        bstackOptions.putIfAbsent("source", "cucumber-java:appium-sample-main:v1.0");
+        DesiredCapabilities capabilities = new DesiredCapabilities();
+        HashMap<String, Object> bstackOptions = new HashMap<String, Object>();
+        bstackOptions.put("userName", "BROWSERSTACK_USERNAME");
+        bstackOptions.put("accessKey", "BROWSERSTACK_ACCESSKEY");
+        bstackOptions.put("appiumVersion", "2.0.1");
+        bstackOptions.put("projectName", "BrowserStack Samples");
+        bstackOptions.put("buildName", "browserstack build 3");
+        bstackOptions.put("sessionName", "BStack Sample Test - Search BrowserStack");
+        bstackOptions.put("debug", "true");
+        capabilities.setCapability("platformName", "android");
+        capabilities.setCapability("appium:platformVersion", "12.0");
+        capabilities.setCapability("appium:deviceName", "Google Pixel 6 Pro");
+        capabilities.setCapability("appium:app", "wiki_app");
         capabilities.setCapability("bstack:options", bstackOptions);
         driver = new AndroidDriver(
                 new URL("https://hub.browserstack.com/wd/hub"), capabilities);
